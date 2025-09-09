@@ -1,0 +1,35 @@
+@model List<Web_Quiz.Models.Pergunta>
+
+@{ 
+    int acertos = Model.Count(p => p.RespostaUsuario == p.RespostaCorreta);
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultado do Quiz</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-4">Resultado do Quiz</h1>
+        <p>Você acertou @acertos de @Model.Count perguntas.</p>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var pergunta = Model[i];
+            bool correto = pergunta.RespostaUsuario == pergunta.RespostaCorreta;
+            <div class="card mb-3 @(correto ? "bg-success text-white" : "bg-danger text-white")">
+                <div class="card-body">
+                    <h5>@pergunta.Enunciado</h5>
+                    <p>Sua resposta: @pergunta.Opcoes[(int)pergunta.RespostaUsuario]</p>
+                    @if (!correto)
+                    {
+                        <p>Resposta correta: @pergunta.Opcoes[pergunta.RespostaCorreta]</p>
+                    }
+                </div>
+            </div>
+        }
+        <a href="/Quiz/Index" class="btn btn-secondary">Reiniciar Quiz</a>
+    </div>
+</body>
+</html>
